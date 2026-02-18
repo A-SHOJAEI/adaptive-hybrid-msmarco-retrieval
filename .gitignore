@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.cache/
+artifacts/
+data/
+*.egg-info/
+dist/
+build/
+.DS_Store
+_autopilot/

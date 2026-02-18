@@ -1,0 +1,41 @@
+project:
+  name: adaptive-hybrid-msmarco-retrieval
+  title: "Adaptive Hybrid Retrieval on MS MARCO Passage Ranking"
+
+experiment:
+  seed: 42
+  deterministic: true
+  output_dir: artifacts
+  device: cuda
+
+data:
+  processed_dir: data/processed
+  max_dev_queries: 500
+  corpus_sample: 100000
+
+dense:
+  model_name: sentence-transformers/all-MiniLM-L6-v2
+  batch_size: 256
+
+retrieval:
+  top_k: 100
+  bm25:
+    k1: 0.82
+    b: 0.68
+  fixed_alpha: 0.5
+
+gate:
+  hidden_dim: 64
+  epochs: 200
+  learning_rate: 0.005
+
+metrics:
+  top_k_mrr: 10
+  top_k_ndcg: 10
+  top_k_recall: 100
+  top_k_map: 1000
+
+artifacts:
+  model_dir: artifacts/models
+  results_json: artifacts/results.json
+  report_md: artifacts/report.md
